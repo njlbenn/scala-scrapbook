@@ -47,6 +47,37 @@ object TypeSafeBuilderPatternRedux {
   val order1 = MultipleInterfaces.builder withBrand("hi") withMode(Neat) isDouble(true) withGlass(Tall) build()
 
   /**
+    * A slight variation on the MultipleInterfaces approach that makes more use
+    * of Scala-specific features is to use multiple case classes. This approach
+    * is inspired by the "Immutable Builder" section of Dick Wall's excellent
+    * Scala Days 2014 talk entitled "Unsung Heroes: Less Fashionable Patterns in
+    * Scala"
+    */
+  object MultipleCaseClasses {
+    case object CanAddBrand {
+      def withBrand(b: String): CanAddMode = CanAddMode(b)
+    }
+    case class CanAddMode(brand: String) {
+      def withMode(p: Preparation): CanAddDoubleStatus = CanAddDoubleStatus(brand, p)
+    }
+    case class CanAddDoubleStatus(brand: String, mode: Preparation) {
+      def isDouble(b: Boolean): CanBuildScotch = CanBuildScotch(brand, mode, b)
+    }
+    case class CanBuildScotch(
+      brand: String,
+      mode: Preparation,
+      doubleStatus: Boolean,
+      glass: Option[Glass] = None
+    ) {
+      def withGlass(g: Glass): CanBuildScotch = this.copy(glass = Some(g))
+      def build(): OrderOfScotch = new OrderOfScotch(brand, mode, doubleStatus, glass)
+    }
+    val builder = CanAddBrand
+  }
+
+  val order1a = MultipleCaseClasses.builder withBrand("hi") withMode(Neat) isDouble(true) withGlass(Tall) build()
+
+  /**
     * Instead of using an implicit conversion to add a `build()` method on valid ScotchBuilders (which was
     * the approach taken in the original post with implicit class `EnableBuild`), the approach here is to
     * directly add a `build()` method on ScotchBuilder but use an implicit type-equals (`=:=`) parameters
