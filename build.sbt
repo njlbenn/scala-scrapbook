@@ -14,3 +14,5 @@ scalacOptions ++= Seq(
   "-Xfuture",
   "-Xlint"
 )
+
+enablePlugins(JmhPlugin)
