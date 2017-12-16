@@ -53,6 +53,9 @@ object MatrixMultiplication {
     }
   }
 
+  val AsIntBufferDirect = new AsIntBuffer(direct = true)
+  val AsIntBufferNonDirect = new AsIntBuffer(direct = false)
+
   final class AsIntBuffer(direct: Boolean) extends MatrixSig {
 
     type Matrix = IntBufferWrapper
