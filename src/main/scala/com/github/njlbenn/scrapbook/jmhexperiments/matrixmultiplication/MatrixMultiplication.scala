@@ -1,4 +1,4 @@
-package com.github.njlbenn.scrapbook.jmhexperiments
+package com.github.njlbenn.scrapbook.jmhexperiments.matrixmultiplication
 
 import scala.util, util.{Either, Left, Right}, util.control.NonFatal
 
