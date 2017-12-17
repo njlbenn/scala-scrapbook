@@ -18,3 +18,8 @@ lazy val root = project.in(file("."))
   .settings(name := "scala-scrapbook")
   .settings(scrapbookSettings: _*)
   .disablePlugins(JmhPlugin)
+
+lazy val jmhexperiments = project.in(file("jmhexperiments"))
+  .settings(name := "scala-scrapbook-jmhexperiments")
+  .settings(scrapbookSettings: _*)
+  .enablePlugins(JmhPlugin)
