@@ -1,18 +1,20 @@
-organization := "com.github.njlbenn"
+lazy val scrapbookSettings = Seq(
+  organization := "com.github.njlbenn",
+  version := "0.1-SNAPSHOT",
 
-name := "scala-scrapbook"
+  scalaVersion := "2.11.8",
 
-version := "0.1-SNAPSHOT"
-
-scalaVersion := "2.11.8"
-
-scalacOptions ++= Seq(
-  "-deprecation",
-  "-unchecked",
-  "-feature",
-  "-Xfatal-warnings",
-  "-Xfuture",
-  "-Xlint"
+  scalacOptions ++= Seq(
+    "-deprecation",
+    "-unchecked",
+    "-feature",
+    "-Xfatal-warnings",
+    "-Xfuture",
+    "-Xlint"
+  )
 )
 
-enablePlugins(JmhPlugin)
+lazy val root = project.in(file("."))
+  .settings(name := "scala-scrapbook")
+  .settings(scrapbookSettings: _*)
+  .disablePlugins(JmhPlugin)
